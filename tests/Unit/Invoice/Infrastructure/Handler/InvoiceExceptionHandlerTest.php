@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PhpLightningTest\Unit\Invoice\Infrastructure\Handler;
 
 use PhpLightning\Invoice\Infrastructure\Handler\InvoiceExceptionHandler;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -12,11 +13,8 @@ use TypeError;
 
 final class InvoiceExceptionHandlerTest extends TestCase
 {
-    /**
-     * @runInSeparateProcess
-     *
-     * @preserveGlobalState disabled
-     */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
     public function test_renders_exception_as_lnurl_error(): void
     {
         $json = (new InvoiceExceptionHandler())(new RuntimeException('Missing backend options for bob'));

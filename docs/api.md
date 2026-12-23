@@ -72,6 +72,9 @@ needs a try/catch.
 { "status": "ERROR", "reason": "Missing backend options for carol" }
 ```
 
+A PHP error, such as a `TypeError`, answers with `"reason": "Internal server error"`. Its
+details go to the PHP error log only.
+
 An unreachable backend answers with `status: ERROR` and
 `error: Backend "LnBits" unreachable`.
 
