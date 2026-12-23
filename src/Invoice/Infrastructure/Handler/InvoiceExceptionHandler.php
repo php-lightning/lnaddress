@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpLightning\Invoice\Infrastructure\Handler;
 
+use Error;
 use Gacela\Router\Entities\JsonResponse;
 use Throwable;
 
@@ -17,7 +18,17 @@ final class InvoiceExceptionHandler
     {
         return (string)new JsonResponse([
             'status' => 'ERROR',
-            'reason' => $exception->getMessage(),
+            'reason' => $exception instanceof Error ? $this->logged($exception) : $exception->getMessage(),
         ]);
+    }
+
+    /**
+     * The message of a PHP error names classes and file paths, so it goes to the log only.
+     */
+    private function logged(Error $error): string
+    {
+        error_log("Uncaught {$error}");
+
+        return 'Internal server error';
     }
 }

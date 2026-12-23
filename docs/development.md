@@ -45,11 +45,11 @@ Gacela::bootstrap(__DIR__, static function (GacelaConfig $config): void {
 });
 
 Gacela::overrideExistingResolvedClass(
-    InvoiceDependencyProvider::class,
+    InvoiceProvider::class,
     new class() extends AbstractProvider {
         public function provideModuleDependencies(Container $container): void
         {
-            $container->set(InvoiceDependencyProvider::HTTP_API, static fn () => new FakeHttpApi());
+            $container->set(InvoiceProvider::HTTP_API, static fn () => new FakeHttpApi());
         }
     },
 );
@@ -61,7 +61,7 @@ no `withConsecutive()`.
 ## Static analysis
 
 - **Psalm** at `errorLevel="1"`, target PHP 8.3, PHPUnit plugin enabled.
-- **PHPStan** at `level: max` with the gacela extension (`modulesNamespace: PhpLightning`).
+- **PHPStan** at `level: max` with the rules that ship with Gacela, module boundaries included.
 - **Rector** with the PHP 8.3 set plus dead-code and code-quality sets, over `src/` and
   `tests/`.
 - **php-cs-fixer** with `.php-cs-fixer.dist.php`.
@@ -74,7 +74,7 @@ out-of-memory error inside `resultCache.php`, the cause is a stale result cache 
 
 - `declare(strict_types=1);` everywhere; classes `final`, `readonly` when stateless.
 - Typed class constants (`public const string FOO = '…';`).
-- Domain code depends on interfaces; wiring lives in the Factory / DependencyProvider.
+- Domain code depends on interfaces; wiring lives in the Factory / Provider.
 - DTOs live in `src/Shared/Transfer/` with the `Transfer` suffix.
 - [Conventional commits](https://www.conventionalcommits.org/); `ref:` for refactors.
 
@@ -84,7 +84,7 @@ out-of-memory error inside `resultCache.php`, the cause is a stale result cache 
 
 1. **Coding Guidelines** — php-cs-fixer dry-run
 2. **Type Checker** — Psalm (with Shepherd) and PHPStan
-3. **Tests** — PHPUnit on PHP 8.3, 8.4 and 8.5, with locked and highest dependencies
+3. **Tests** — PHPUnit on PHP 8.3 to 8.6, with locked and highest dependencies
 
 Coverage is not collected in CI; run `composer test-coverage` locally for an HTML report.
 

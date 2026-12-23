@@ -13,7 +13,7 @@ internals.
 public/index.php
   └─ Gacela::bootstrap()               gacela.php: app config, router, plugins
   └─ Router::run()
-       └─ InvoiceRoutesPlugin          GET|OPTIONS {username?}
+       └─ InvoiceRoutesPlugin          GET {username?}
             ├─ CorsMiddleware          CORS headers; short-circuits OPTIONS
             ├─ InvoiceExceptionHandler any Throwable → LNURL error object
             └─ InvoiceController       reads ?amount
@@ -34,7 +34,7 @@ src/
 │   ├── InvoiceFacade.php                public API   @extends AbstractFacade<InvoiceFactory>
 │   ├── InvoiceFactory.php               wiring       @extends AbstractFactory<InvoiceConfig>
 │   ├── InvoiceConfig.php                typed config reads + per-user backend lookup
-│   ├── InvoiceDependencyProvider.php    external deps (HTTP_API)
+│   ├── InvoiceProvider.php              external deps (HTTP_API)
 │   ├── Application/                     CallbackUrl, InvoiceGenerator
 │   ├── Domain/                          BackendInvoice, CallbackUrl, Http — interfaces + logic
 │   └── Infrastructure/                  Controller, Handler, Middleware, Http, Plugin
@@ -57,8 +57,8 @@ src/
 - The abstract classes are templated: annotate with `@extends AbstractFacade<InvoiceFactory>`
   and `@extends AbstractFactory<InvoiceConfig>`.
 - `InvoiceController` resolves its facade through `ServiceResolverAwareTrait` plus the
-  `@method InvoiceFacade getFacade()` docblock (`DocBlockResolverAwareTrait` is deprecated).
-- `InvoiceDependencyProvider` registers `HTTP_API`; that seam is how the Symfony-backed
+  `#[ServiceMap]` attribute; the `@method InvoiceFacade getFacade()` docblock is for IDEs.
+- `InvoiceProvider` registers `HTTP_API`; that seam is how the Symfony-backed
   `HttpApi` reaches the domain, and how feature tests swap in `FakeHttpApi`.
 
 ## Key objects
