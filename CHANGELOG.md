@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-23
+
 - **BREAKING**: require PHP >= 8.3 (PHPUnit 12 and the Rector php83 set need it)
 - **BREAKING**: rename `InvoiceDependencyProvider` to `InvoiceProvider`. Gacela 2 no longer
   finds a `*DependencyProvider`
@@ -22,7 +24,7 @@ All notable changes to this project are documented in this file.
 - docs: publish a project page on GitHub Pages, with an animated LNURL-pay flow diagram
   and an address-anatomy graphic
 
-**Full Changelog**: https://github.com/php-lightning/lnaddress/compare/0.9.0...main
+**Full Changelog**: https://github.com/php-lightning/lnaddress/compare/0.9.0...0.10.0
 
 ## [0.9.0] - 2026-07-23
 
