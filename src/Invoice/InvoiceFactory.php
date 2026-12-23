@@ -65,7 +65,7 @@ final class InvoiceFactory extends AbstractFactory
 
     private function getHttpApi(): HttpApiInterface
     {
-        return $this->getProvidedDependency(InvoiceDependencyProvider::HTTP_API);
+        return $this->getProvidedDependency(InvoiceProvider::HTTP_API);
     }
 
     private function validateUserExists(string $username): void

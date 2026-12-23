@@ -11,7 +11,7 @@ use PhpLightning\Invoice\Infrastructure\Http\HttpApi;
 /**
  * @extends AbstractProvider<InvoiceConfig>
  */
-final class InvoiceDependencyProvider extends AbstractProvider
+final class InvoiceProvider extends AbstractProvider
 {
     public const string HTTP_API = 'HTTP_API';
 

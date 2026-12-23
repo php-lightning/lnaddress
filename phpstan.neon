@@ -1,18 +1,29 @@
 includes:
-  - vendor/gacela-project/phpstan-extension/extension.neon
+  - vendor/gacela-project/gacela/phpstan-gacela.neon
 
 parameters:
     level: max
     paths:
         - %currentWorkingDirectory%/src/
 
-    gacela:
-        modulesNamespace: PhpLightning
-        excludedNamespaces:
-            - PhpLightning\Shared
-
     ignoreErrors:
         - identifier: missingType.iterableValue
         - '#Cannot cast mixed to .*.#'
         - '#Method PhpLightning\\.*::.* should return array<.*> but returns array#'
         - '#Method PhpLightning\\.*::.* should return .* but returns mixed#'
+
+services:
+    -
+        class: Gacela\PHPStan\Rules\CrossModuleViaFacadeRule
+        tags: [phpstan.rules.rule]
+        arguments:
+            rootNamespace: PhpLightning
+            sharedNamespaces:
+                - PhpLightning\Shared
+    -
+        class: Gacela\PHPStan\Rules\CrossModuleMethodCallRule
+        tags: [phpstan.rules.rule]
+        arguments:
+            rootNamespace: PhpLightning
+            sharedNamespaces:
+                - PhpLightning\Shared

@@ -6,11 +6,12 @@ namespace PhpLightningTest\Feature;
 
 use Gacela\Framework\AbstractProvider;
 use Gacela\Framework\Bootstrap\GacelaConfig;
+use Gacela\Framework\ClassResolver\Provider\ProviderResolver;
 use Gacela\Framework\Container\Container;
 use Gacela\Framework\Gacela;
 use PhpLightning\Config\LightningConfig;
-use PhpLightning\Invoice\InvoiceDependencyProvider;
 use PhpLightning\Invoice\InvoiceFacade;
+use PhpLightning\Invoice\InvoiceProvider;
 use PhpLightningTest\Feature\Fake\FakeHttpApi;
 use PHPUnit\Framework\TestCase;
 
@@ -61,6 +62,13 @@ final class InvoiceFacadeTest extends TestCase
         ], $json);
     }
 
+    public function test_gacela_finds_the_module_provider(): void
+    {
+        $this->bootstrapGacela();
+
+        self::assertInstanceOf(InvoiceProvider::class, (new ProviderResolver())->resolve($this->facade));
+    }
+
     private function bootstrapGacela(): void
     {
         Gacela::bootstrap(__DIR__, static function (GacelaConfig $config): void {
@@ -80,11 +88,11 @@ final class InvoiceFacadeTest extends TestCase
     private function mockLnPaymentRequest(): void
     {
         Gacela::overrideExistingResolvedClass(
-            InvoiceDependencyProvider::class,
+            InvoiceProvider::class,
             new class() extends AbstractProvider {
                 public function provideModuleDependencies(Container $container): void
                 {
-                    $container->set(InvoiceDependencyProvider::HTTP_API, static fn () => new FakeHttpApi());
+                    $container->set(InvoiceProvider::HTTP_API, static fn () => new FakeHttpApi());
                 }
             },
         );

@@ -5,7 +5,11 @@ All notable changes to this project are documented in this file.
 ## [Unreleased]
 
 - **BREAKING**: require PHP >= 8.3 (PHPUnit 12 and the Rector php83 set need it)
-- chore: update dependencies to their latest majors — gacela 1.21, PHPUnit 12.5,
+- **BREAKING**: rename `InvoiceDependencyProvider` to `InvoiceProvider`. Gacela 2 only finds a
+  module's provider by that name
+- chore: replace the abandoned `gacela-project/phpstan-extension` with the PHPStan rules that
+  ship with Gacela
+- chore: update dependencies to their latest majors — gacela 2.9, router 0.15, PHPUnit 12.5,
   Rector 2.5, php-cs-fixer 3.95, Psalm 6.16, symfony/http-client 7.4
 - chore: run CI on PHP 8.3, 8.4 and 8.5 (the matrix listed 8.2 twice)
 - docs: split the README into `docs/` (getting started, configuration, HTTP API,

@@ -31,7 +31,7 @@ src/Invoice/
   InvoiceFacade.php              entry point; @extends AbstractFacade<InvoiceFactory>
   InvoiceFactory.php             wiring;      @extends AbstractFactory<InvoiceConfig>
   InvoiceConfig.php              typed config reads
-  InvoiceDependencyProvider.php  external deps (HTTP_API)
+  InvoiceProvider.php            external deps (HTTP_API)
   Application/                   use cases: CallbackUrl, InvoiceGenerator
   Domain/                        pure logic + interfaces (BackendInvoice, CallbackUrl, Http)
   Infrastructure/                Controller, Handler, Middleware, Http, Plugin
@@ -50,7 +50,7 @@ Config keys are constants in `PhpLightning\Shared\Config\ConfigKey`, shared by t
 
 - `declare(strict_types=1);` everywhere; classes `final`, `readonly` when stateless.
 - Typed class constants (`public const string FOO = '…';`) — enforced by the Rector php83 set.
-- Domain depends on interfaces; concrete wiring lives in the Factory / DependencyProvider.
+- Domain depends on interfaces; concrete wiring lives in the Factory / Provider.
 - DTO suffixes: `Transfer` for data flowing into operations, `Result` for handler output.
   No `T` prefix in this repo. See `src/Shared/Transfer/`.
 - Conventional commits, `ref:` instead of `refactor:`.
@@ -58,7 +58,7 @@ Config keys are constants in `PhpLightning\Shared\Config\ConfigKey`, shared by t
 ## Testing
 
 - `tests/Unit/` mirrors `src/` — plain PHPUnit, no bootstrap.
-- `tests/Feature/` boots Gacela and overrides `InvoiceDependencyProvider` to inject
+- `tests/Feature/` boots Gacela and overrides `InvoiceProvider` to inject
   `FakeHttpApi`; fixtures in `tests/Feature/backends.json`.
 - PHPUnit 12: attributes, `createStub()`/`createMock()`, no `withConsecutive`.
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpLightning\Invoice\Infrastructure\Controller;
 
+use Gacela\Framework\ServiceResolver\ServiceMap;
 use Gacela\Framework\ServiceResolverAwareTrait;
 use Gacela\Router\Entities\JsonResponse;
 use Gacela\Router\Entities\Request;
@@ -12,6 +13,7 @@ use PhpLightning\Invoice\InvoiceFacade;
 /**
  * @method InvoiceFacade getFacade()
  */
+#[ServiceMap(method: 'getFacade', className: InvoiceFacade::class)]
 final class InvoiceController
 {
     use ServiceResolverAwareTrait;
