@@ -40,8 +40,8 @@ src/Shared/                      ConfigKey, Transfer DTOs, Value objects
 ```
 
 Gacela generics matter: `AbstractFacade`/`AbstractFactory`/`AbstractProvider` are
-templated, so annotate with `@extends ...<T>`. For docblock service resolution use
-`ServiceResolverAwareTrait` (`DocBlockResolverAwareTrait` is deprecated).
+templated, so annotate with `@extends ...<T>`. Outside the pillars, resolve a facade with
+`ServiceResolverAwareTrait` plus the `#[ServiceMap]` attribute.
 
 Config keys are constants in `PhpLightning\Shared\Config\ConfigKey`, shared by the writer
 (`LightningConfig`) and reader (`InvoiceConfig`) — add new keys there, not as literals.

@@ -5,13 +5,17 @@ All notable changes to this project are documented in this file.
 ## [Unreleased]
 
 - **BREAKING**: require PHP >= 8.3 (PHPUnit 12 and the Rector php83 set need it)
-- **BREAKING**: rename `InvoiceDependencyProvider` to `InvoiceProvider`. Gacela 2 only finds a
-  module's provider by that name
+- **BREAKING**: rename `InvoiceDependencyProvider` to `InvoiceProvider`. Gacela 2 no longer
+  finds a `*DependencyProvider`
+- A PHP error is answered with the LNURL error object too, and written to the PHP log.
+  The answer says `Internal server error` and no internals
+- `HEAD` is answered like `GET` without a body, and never creates an invoice
+- `OPTIONS` is answered on every path, and a 404 carries the CORS header
 - chore: replace the abandoned `gacela-project/phpstan-extension` with the PHPStan rules that
   ship with Gacela
 - chore: update dependencies to their latest majors — gacela 2.9, router 0.15, PHPUnit 12.5,
   Rector 2.5, php-cs-fixer 3.95, Psalm 6.16, symfony/http-client 7.4
-- chore: run CI on PHP 8.3, 8.4 and 8.5 (the matrix listed 8.2 twice)
+- chore: run CI on PHP 8.3 to 8.6 (the matrix listed 8.2 twice)
 - docs: split the README into `docs/` (getting started, configuration, HTTP API,
   architecture, development)
 - chore: drop Scrutinizer (`.scrutinizer.yml`, badges) — GitHub Actions is the only CI gate

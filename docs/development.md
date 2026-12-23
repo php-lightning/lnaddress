@@ -84,7 +84,7 @@ out-of-memory error inside `resultCache.php`, the cause is a stale result cache 
 
 1. **Coding Guidelines** — php-cs-fixer dry-run
 2. **Type Checker** — Psalm (with Shepherd) and PHPStan
-3. **Tests** — PHPUnit on PHP 8.3, 8.4 and 8.5, with locked and highest dependencies
+3. **Tests** — PHPUnit on PHP 8.3 to 8.6, with locked and highest dependencies
 
 Coverage is not collected in CI; run `composer test-coverage` locally for an HTML report.
 

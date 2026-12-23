@@ -13,7 +13,7 @@ internals.
 public/index.php
   └─ Gacela::bootstrap()               gacela.php: app config, router, plugins
   └─ Router::run()
-       └─ InvoiceRoutesPlugin          GET|OPTIONS {username?}
+       └─ InvoiceRoutesPlugin          GET {username?}
             ├─ CorsMiddleware          CORS headers; short-circuits OPTIONS
             ├─ InvoiceExceptionHandler any Throwable → LNURL error object
             └─ InvoiceController       reads ?amount

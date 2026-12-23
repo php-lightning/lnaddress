@@ -31,7 +31,8 @@ final class InvoiceController
         // Errors bubble to InvoiceExceptionHandler (registered in InvoiceRoutesPlugin).
         $amount = (int)$this->request->get('amount');
 
-        if ($amount === 0) {
+        // The router serves HEAD with the GET route: do not create an invoice nobody will read.
+        if ($amount === 0 || $this->request->isMethod(Request::METHOD_HEAD)) {
             return new JsonResponse(
                 $this->getFacade()->getCallbackUrl($username),
             );

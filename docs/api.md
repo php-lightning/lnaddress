@@ -1,13 +1,13 @@
 # HTTP API
 
 A single route serves the whole [LNURL-pay flow](https://github.com/lnurl/luds/blob/luds/06.md):
-`GET|OPTIONS /{username?}`. The `amount` query parameter decides which step you get.
+`GET /{username?}`. The `amount` query parameter decides which step you get.
 
 | Request | Step | Response |
 |---|---|---|
 | `GET /{username}` | LNURL-pay request | pay params (`tag: payRequest`) |
 | `GET /{username}?amount={msat}` | LNURL-pay callback | bolt11 invoice under `pr` |
-| `OPTIONS /{username}` | CORS preflight | empty body, CORS headers |
+| `OPTIONS` on any path | CORS preflight | empty body, CORS headers |
 
 `username` is optional — without it the configured `receiver` is used. `amount` is in
 **millisatoshis**; the backend is billed in sats (`amount / 1000`).
